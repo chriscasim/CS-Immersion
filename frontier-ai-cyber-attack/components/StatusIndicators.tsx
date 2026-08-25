@@ -1,0 +1,3 @@
+import type { AttackStatus } from "../data/events";
+const baseline:AttackStatus={reach:"LIMITED",exposure:"NONE",privilege:"NONE",awareness:"UNAWARE",containment:"NONE"};
+export function StatusIndicators({status=baseline}:{status?:AttackStatus}){return <section className="status-indicators" aria-label="Evolving incident status">{[["ATTACKER REACH",status.reach],["SYSTEMS EXPOSED",status.exposure],["PRIVILEGED ACCESS",status.privilege],["DEFENDER AWARENESS",status.awareness],["CONTAINMENT",status.containment]].map(([label,value])=><div key={label}><span>{label}</span><strong className={value==="COMPLETE"?"green":value==="CRITICAL"||value==="ADMIN"?"red":""}>{value}</strong></div>)}</section>}
