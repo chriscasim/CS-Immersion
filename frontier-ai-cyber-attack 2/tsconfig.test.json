@@ -1,0 +1,22 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "incremental": false,
+    "outDir": "test-runtime/generated",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "target": "ES2022"
+  },
+  "include": [
+    "lib/assessment/types.ts",
+    "lib/assessment/config.ts",
+    "lib/assessment/scoring.ts",
+    "lib/assessment/qr.ts",
+    "lib/assessment/aggregate.ts",
+    "lib/assessment/repository.ts",
+    "lib/assessment/validation.ts",
+    "tests/scoring.test.ts"
+  ],
+  "exclude": ["node_modules"]
+}

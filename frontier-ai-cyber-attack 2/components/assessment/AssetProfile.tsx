@@ -1,0 +1,9 @@
+import { assetClasses, benchmarks } from "../../lib/assessment/config";
+import { benchmarkZone } from "../../lib/assessment/scoring";
+import type { AssessmentProfile, Dimension } from "../../lib/assessment/types";
+
+const formatDelta = (value: number) => `${value > 0 ? "+" : value < 0 ? "−" : ""}${Math.abs(value)} pts`;
+
+export function AssetProfile({ profile, room = false }: { profile: AssessmentProfile; room?: boolean }) {
+  return <section className={`asset-profile ${room ? "room-asset-profile" : ""}`}><header><span>SEVEN-ASSET {room ? "ROOM" : "COMPARISON"} PROFILE</span><b>{room ? "ROOM MEAN vs BENCHMARK" : "YOU vs BENCHMARK"}</b></header><div className="profile-legend"><span className="you-dot"/>{room ? "ROOM MEAN" : "YOU"}<span className="benchmark-mark"/>BENCHMARK <i>BELOW &lt; −10 · AROUND −10 TO +10 · ABOVE &gt; +10</i></div>{assetClasses.map((asset) => <div className="asset-profile-row" key={asset.key}><div className="profile-asset-name"><b>{asset.code}</b><span>{asset.shortLabel}</span></div>{(["visibility", "coverage"] as Dimension[]).map((dimension) => { const measure = profile.measures.find((item) => item.asset === asset.key && item.dimension === dimension); const delta = measure?.delta; return <div className="profile-measure" key={dimension}><span>{dimension.slice(0, 3).toUpperCase()}</span><div className="profile-track"><i className="benchmark-position" style={{ left: `${benchmarks[asset.key][dimension]}%` }}/>{measure && <b className="you-position" style={{ left: `${measure.value}%` }}/>}</div><strong className={delta === undefined ? "unknown" : benchmarkZone(delta).toLowerCase().replace(" ", "-")}>{delta === undefined ? "N/S" : formatDelta(delta)}</strong></div>; })}</div>)}<p className="profile-caveat">Above benchmark describes a reported relative position; it does not mean an asset class is secure.</p></section>;
+}
